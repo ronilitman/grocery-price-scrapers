@@ -18,6 +18,7 @@ from il_supermarket_scarper import ScarpingTask, ScraperFactory
 from il_supermarket_parsers import ConvertingTask
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import bina  # noqa: E402
 import netiv  # noqa: E402
 import superpharm  # noqa: E402
 from csvutil import find_csvs
@@ -152,6 +153,7 @@ def quarantine_unparsable_names(dumps_dir):
 
 def scrape_with_library(args):
     """The ordinary path: hand the chain to the scrapers package."""
+    bina.newest_page_only()
     scraper = ScarpingTask(
         # Names, not enum members: the filter does getattr(FileTypesFilters, x)
         # and getattr() on an enum member raises TypeError.
